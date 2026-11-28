@@ -897,7 +897,7 @@ CREATE OR REPLACE FUNCTION public.admin_regenerate_contact_voice_pin(p_contact_i
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path TO 'public', 'extensions'
 AS $function$
 DECLARE
   v_org uuid;
@@ -11572,7 +11572,7 @@ CREATE OR REPLACE FUNCTION public.verify_contact_voice_password(p_contact_id uui
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path TO 'public', 'extensions'
 AS $function$
 DECLARE
   v_org uuid;
