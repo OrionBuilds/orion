@@ -3,6 +3,8 @@
 -- Apply to a NEW, empty Supabase project only.
 
 SET check_function_bodies = off;
+-- pgcrypto and uuid-ossp live in the "extensions" schema; defaults like gen_random_bytes() need it on the search path.
+SET search_path = public, extensions;
 
 CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public;
 CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public;
